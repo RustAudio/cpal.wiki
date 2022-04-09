@@ -118,7 +118,7 @@ lto = true
 #default = ["wee_alloc"]
 
 [dependencies]
-cpal = { version = "0.11.0", features = ["wasm-bindgen"] }
+cpal = { version = "0.13.5", features = ["wasm-bindgen"] }
 # The `wasm-bindgen` crate provides the bare minimum functionality needed
 # to interact with JavaScript.
 wasm-bindgen = "0.2.45"
