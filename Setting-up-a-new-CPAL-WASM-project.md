@@ -16,19 +16,19 @@ This guide is for anyone looking to quickly get started with web assembly and au
   "version": "0.1.0",
   "scripts": {
     "build": "rimraf dist pkg && webpack",
-    "start": "rimraf dist pkg && webpack-dev-server --open -d",
+    "start": "rimraf dist pkg && webpack-dev-server --open",
     "test": "cargo test && wasm-pack test --headless"
   },
   "devDependencies": {
-    "@wasm-tool/wasm-pack-plugin": "^0.4.2",
-    "copy-webpack-plugin": "^5.0.3",
-    "webpack": "^4.33.0",
-    "webpack-cli": "^3.3.3",
-    "webpack-dev-server": "^3.7.1",
-    "rimraf": "^2.6.3"
+    "@wasm-tool/wasm-pack-plugin": "^1.6.0",
+    "copy-webpack-plugin": "^11.0.0",
+    "webpack": "^5.73.0",
+    "webpack-cli": "^4.10.0",
+    "webpack-dev-server": "^4.9.3",
+    "rimraf": "^3.0.2"
   },
   "dependencies": {
-    "html-webpack-plugin": "^3.2.0"
+    "html-webpack-plugin": "^5.5.0"
   }
 }
 ```
@@ -52,8 +52,13 @@ module.exports = {
     path: dist,
     filename: "[name].js"
   },
+  experiments: {
+    syncWebAssembly: true
+  },
   devServer: {
-    contentBase: dist,
+    static: {
+      directory: dist
+    },
   },
   plugins: [
     new HtmlWebpackPlugin({
@@ -61,7 +66,7 @@ module.exports = {
     }),
     new WasmPackPlugin({
       crateDirectory: __dirname,
-      extraArgs: "--out-name index"
+      outName: "index"
     }),
   ]
 };
@@ -228,7 +233,7 @@ where
 }
 ```
 
-10. We now have all of the necessary files and code in place ready to go! However, before we can run our example we need to install our javascript dependancies. To do so, open a terminal, cd into your project and type the following command `npm install`.
+10. We now have all of the necessary files and code in place ready to go! However, before we can run our example we need to install our javascript dependencies. To do so, open a terminal, cd into your project and type the following command `npm install`.
 
 11. Finally, lets build and run our example! debug and release options are below. 
 
