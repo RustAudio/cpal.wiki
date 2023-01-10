@@ -107,7 +107,7 @@ import("./pkg").catch(console.error).then(rust_module=>{
 });
 ```
 
-8. Its now time to setup our rust project. Navigate to the generated `Cargo.toml` file. This file contains the standard Rust metadata and is where the Rust dependancies for your project are set. Add the following and save.
+8. Its now time to setup our rust project. Navigate to the generated `Cargo.toml` file. This file contains the standard Rust metadata and is where the Rust dependencies for your project are set. Add the following and save.
 
 ```toml
 [lib]
