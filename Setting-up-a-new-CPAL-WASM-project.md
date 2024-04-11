@@ -110,6 +110,8 @@ import("./pkg").catch(console.error).then(rust_module=>{
 8. Its now time to setup our rust project. Navigate to the generated `Cargo.toml` file. This file contains the standard Rust metadata and is where the Rust dependencies for your project are set. Add the following and save.
 
 ```toml
+...
+
 [lib]
 crate-type = ["cdylib"]
 
@@ -123,7 +125,7 @@ lto = true
 #default = ["wee_alloc"]
 
 [dependencies]
-cpal = { version = "0.13.5", features = ["wasm-bindgen"] }
+cpal = { version = "0.15", features = ["wasm-bindgen"] }
 # The `wasm-bindgen` crate provides the bare minimum functionality needed
 # to interact with JavaScript.
 wasm-bindgen = "0.2.45"
@@ -152,6 +154,7 @@ console_error_panic_hook = "0.1.5"
 ```rust
 use wasm_bindgen::prelude::*;
 use web_sys::console;
+use cpal::{SizedSample, FromSample};
 
 // When the `wee_alloc` feature is enabled, this uses `wee_alloc` as the global
 // allocator.
@@ -216,6 +219,7 @@ where
             config,
             move |data: &mut [T], _| write_data(data, channels, &mut next_value),
             err_fn,
+            None,
         )
         .unwrap();
     stream.play().unwrap();
